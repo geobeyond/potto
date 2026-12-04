@@ -153,6 +153,12 @@ jobs:
       - name: "Run OGC CITE tests"
         env:
           PUBLIC_URL: "http://host.docker.internal:3001"
+          # Temporary workaround, to be removed once ogc-cite-runner is fixed: the action
+          # sets up the newest Python available (3.15), for which some of its locked
+          # dependencies have no wheels and fail to build. This forces its uv commands
+          # to use the interpreter from .python-version instead.
+          # See https://github.com/OSGeo/ogc-cite-runner/issues/123
+          UV_PYTHON: ${{ steps.python_version.outputs.version }}
         # Pinned by tag, not SHA: this action derives its own package version from
         # `github.action_ref` (via SETUPTOOLS_SCM_PRETEND_VERSION) to build itself with
         # hatch-vcs. A full commit SHA is not a valid PEP 440 version, so SHA-pinning
