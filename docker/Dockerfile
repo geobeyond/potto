@@ -1,4 +1,8 @@
-FROM python:3.14
+ARG PYTHON_VERSION
+
+FROM python:${PYTHON_VERSION}
+
+ARG PYTHON_VERSION
 
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends \
@@ -25,7 +29,7 @@ ENV GIT_COMMIT=$GIT_COMMIT \
     UV_COMPILE_BYTECODE=1 \
     UV_NO_SYNC=true \
     UV_LOCKED=true \
-    UV_PYTHON=3.14
+    UV_PYTHON=$PYTHON_VERSION
 
 RUN --mount=type=cache,uid=1000,gid=1000,target=/home/appuser/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
