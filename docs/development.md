@@ -29,6 +29,7 @@ and its dependencies , and syncs local source code changes live into the running
     ```shell
     CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') \
         CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+        PYTHON_VERSION=$(cat .python-version) \
         docker compose \
             --env-file docker/local.env \
             -f docker/compose.dev.yaml \
@@ -123,7 +124,7 @@ remotes:
     itself, syncing local source code changes into the running container:
 
     ```shell
-    CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+    CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) PYTHON_VERSION=$(cat .python-version) \
         docker compose --env-file docker/local.env -f docker/compose.dev.yaml up --watch --build
     ```
 
@@ -147,7 +148,8 @@ remotes:
     picks up the right database connection settings automatically:
 
     ```shell
-    docker compose \
+    PYTHON_VERSION=$(cat .python-version) \
+        docker compose \
         --env-file docker/local.env \
         -f docker/compose.dev.yaml \
         exec potto uv run potto postgis-manager upgrade
@@ -169,7 +171,8 @@ targeting the potto CLI with the appropriate docker-related incantation. Moreove
 also needs to be part of the incantation:
 
 ```shell
-docker compose \
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
     exec -ti potto \
@@ -182,7 +185,8 @@ The benefit of this is being able to enjoy a fully isolated local development se
 You can also just get a shell inside the running container:
 
 ```shell
-docker compose \
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
     exec -ti potto bash
@@ -270,7 +274,7 @@ The one case `--watch` doesn't cover is changes to `docker/Dockerfile` itself, s
 you edit the `Dockerfile`, force a rebuild yourself with:
 
 ```shell
-CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) PYTHON_VERSION=$(cat .python-version) \
     docker compose --env-file docker/local.env -f docker/compose.dev.yaml build potto
 ```
 
@@ -312,6 +316,7 @@ picked up without a rebuild:
 ```shell
 CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') \
     CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+    PYTHON_VERSION=$(cat .python-version) \
     docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
@@ -321,6 +326,7 @@ CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') \
 # only run the integration tests
 CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') \
     CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+    PYTHON_VERSION=$(cat .python-version) \
     docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
@@ -336,7 +342,8 @@ it spins up its own throwaway `potto run-server` process and a headless browser 
 `test-db`.
 
 ```shell
-docker compose \
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
     --profile e2e \
@@ -352,7 +359,8 @@ docker compose \
     ```shell
     xhost +local:docker   # once per session: let containers reach your X server
 
-    docker compose \
+    PYTHON_VERSION=$(cat .python-version) \
+        docker compose \
         --env-file docker/local.env \
         -f docker/compose.dev.yaml \
         --profile e2e \
@@ -371,7 +379,8 @@ docker compose \
     so files survive after the (ephemeral, `--rm`) container exits:
 
     ```shell
-    docker compose \
+    PYTHON_VERSION=$(cat .python-version) \
+        docker compose \
         --env-file docker/local.env \
         -f docker/compose.dev.yaml \
         --profile e2e \

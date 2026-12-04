@@ -4,8 +4,9 @@ Guidance for coding agents working in this repository.
 
 ## Project overview
 
-potto is a geospatial server that implements OGC API standards. It is a Python 3.13 project managed with `uv`,
-built on starlette/FastAPI, with a cyclopts CLI (`potto`), a starlette-admin UI, PostgreSQL/PostGIS persistence
+potto is a geospatial server that implements OGC API standards. It supports Python 3.13 and later and is managed
+with `uv`; `.python-version` sets the interpreter used for development, CI and the docker image. It is built on
+starlette/FastAPI, with a cyclopts CLI (`potto`), a starlette-admin UI, PostgreSQL/PostGIS persistence
 (SQLModel/SQLAlchemy + Alembic) and an event-driven backend (FastStream over MQTT, with Mosquitto internally and
 amqtt as the public broker).
 
@@ -54,12 +55,14 @@ The development environment is the docker compose stack described in `docs/devel
 `potto-dev.env`, and do not run the server, the tests or the `potto` CLI directly on the host. Never run a bare
 `python`/`python3`; use `uv run`.
 
-Every compose command needs `--env-file docker/local.env -f docker/compose.dev.yaml`. Commands that build an image
-also need `CURRENT_GIT_BRANCH` and `CURRENT_GIT_COMMIT`:
+Every compose command needs `--env-file docker/local.env -f docker/compose.dev.yaml` and the `PYTHON_VERSION`
+environment variable, which holds the contents of `.python-version`. Commands that build an image also need
+`CURRENT_GIT_BRANCH` and `CURRENT_GIT_COMMIT`:
 
 ```shell
 export CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-')
 export CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD)
+export PYTHON_VERSION=$(cat .python-version)
 DC="docker compose --env-file docker/local.env -f docker/compose.dev.yaml"
 ```
 

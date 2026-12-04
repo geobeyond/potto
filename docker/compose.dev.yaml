@@ -26,6 +26,7 @@ x-common-potto-build: &common-potto-build
     dockerfile: docker/Dockerfile
     args:
       GIT_COMMIT: ${CURRENT_GIT_COMMIT:-unknown}
+      PYTHON_VERSION: ${PYTHON_VERSION:?set PYTHON_VERSION to the contents of the .python-version file}
 
 x-common-potto-develop-watch: &common-potto-develop-watch
     - path: ../src/potto
@@ -223,6 +224,7 @@ services:
       dockerfile: docker/Dockerfile
       args:
         GIT_COMMIT: ${CURRENT_GIT_COMMIT:-unknown}
+        PYTHON_VERSION: ${PYTHON_VERSION:?set PYTHON_VERSION to the contents of the .python-version file}
     environment:
       POTTO__COLLECTION_MANAGER__SETTINGS_MODEL__DATABASE_DSN: "postgresql+psycopg://potto:pottopass@cite-db:5432/potto_cite"
       POTTO__SERVER_METADATA_MANAGER__SETTINGS_MODEL__DATABASE_DSN: "postgresql+psycopg://potto:pottopass@cite-db:5432/potto_cite"
@@ -261,6 +263,7 @@ services:
       dockerfile: docker/Dockerfile
       args:
         GIT_COMMIT: ${CURRENT_GIT_COMMIT:-unknown}
+        PYTHON_VERSION: ${PYTHON_VERSION:?set PYTHON_VERSION to the contents of the .python-version file}
     develop:
       watch:
         - path: ../src/potto
