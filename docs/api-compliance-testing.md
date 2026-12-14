@@ -52,7 +52,8 @@ To run it yourself against the dev stack, first make sure it's running (see [Ins
 
 ```shell
 npm install -g @stoplight/spectral-cli
-docker compose \
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
     exec -T potto uv run potto openapi export > potto_openapi_dev.json
@@ -84,7 +85,8 @@ conform to.
 To run it yourself against the dev stack (already running - see [Installation]):
 
 ```shell
-docker compose \
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
     exec -ti \
@@ -116,7 +118,7 @@ The dev stack (see [Installation]) has a dedicated `cite` [docker compose profil
 CITE testing, and `ogc-teamengine` itself. Bring it up with:
 
 ```shell
-CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) PYTHON_VERSION=$(cat .python-version) \
     docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
@@ -141,7 +143,7 @@ profile down as shown below).
 With that up, run the CITE test suite against it from another terminal, whenever you want a report:
 
 ```shell
-CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) PYTHON_VERSION=$(cat .python-version) \
     docker compose \
     --env-file docker/local.env \
     -f docker/compose.dev.yaml \
@@ -158,7 +160,8 @@ one-shot `potto-cite-bootstrap` job) and just re-executes the test suite against
 Tear the whole `cite` profile down with:
 
 ```shell
-docker compose --env-file docker/local.env -f docker/compose.dev.yaml --profile cite down
+PYTHON_VERSION=$(cat .python-version) \
+    docker compose --env-file docker/local.env -f docker/compose.dev.yaml --profile cite down
 ```
 
 !!! warning "Don't add `-v` to the command above"
@@ -185,7 +188,7 @@ docker compose --env-file docker/local.env -f docker/compose.dev.yaml --profile 
     `--with-summary`, `--with-passed` - by overriding the `potto-cite-runner` command, e.g.:
 
     ```shell
-    CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) \
+    CURRENT_GIT_BRANCH=$(git branch --show-current | tr '/' '-') CURRENT_GIT_COMMIT=$(git rev-parse --short HEAD) PYTHON_VERSION=$(cat .python-version) \
         docker compose \
         --env-file docker/local.env \
         -f docker/compose.dev.yaml \
