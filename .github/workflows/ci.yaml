@@ -154,7 +154,7 @@ jobs:
         env:
           PUBLIC_URL: "http://host.docker.internal:3001"
         # Testing SHA pinning, see https://github.com/OSGeo/ogc-cite-runner/pull/127
-        uses: OSGeo/ogc-cite-runner@3770806315f672cad344d64c20f2bf4835a7f20f
+        uses: OSGeo/ogc-cite-runner@614d23a59b29517323b95a68409c25931284b90c
         with:
           test_suite_identifier: ogcapi-features-1.0
           test_session_arguments: >-
