@@ -1,25 +1,10 @@
-# Potto - the pygeoapi primate
+# Potto
 
 ![potto-logo](src/potto/webapp/static/img/potto-head-logo-small.png)
 
-An opinionated starlette+fastapi application that wraps pygeoapi.
+A geospatial server that implements OGC API standards, providing a RESTful interface to geospatial data
+and services. It is released as open source software, under the [MIT license](LICENSE).
 
+It is still early days for Potto, we are not on the Python Package Index yet - stay tuned for further developments.
 
-## Early technical overview
-
-A typical API request cycle looks like:
-
-![potto-request-response-cycle](docs/img/potto-request-response-cycle.png)
-
-The path operation handler takes the HTTP request and performs user authentication. Then is asks the potto wrapper to
-generate results. The wrapper performs user authorization and generates a response. This may involve reaching out to
-pygeoapi. In any case, the potto wrapper:
-
-- accepts async calls
-- returns typed objects
-
-The generated response is then serialized by the web application handler to whatever output format, if needed
-
-This architecture means that potto is able to pre-process requests, enhance the cycle with auth-related features,
-then leverage pygeoapi for the generation of results (while at the same time being able to implement its own business
-logic if needed) and finally take the results and render them.
+Check out the documentation at [https://geobeyond.github.io/potto/](https://geobeyond.github.io/potto/)
